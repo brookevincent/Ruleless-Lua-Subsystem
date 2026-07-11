@@ -1,0 +1,32 @@
+--[[
+Copyright (C) 2026 Brooke Vincent
+write
+
+write into a file
+]]
+
+args = getargs()
+
+assert(#args >= 2, "requires at least 2 arguments")
+
+path = args[1]
+mode = "w"
+
+current_idx = 2
+
+if args[2] == "--w" or args[2] == "--a" then
+	mode = string.sub(args[2], 3, 3)
+	current_idx = 3
+end
+
+assert(exists(path), "file doesn't exist")
+assert(not exists(path, true), "attempted to write into a directory")
+
+open(path, mode)
+
+for i = current_idx, #args, 1 do
+	write(path, args[i])
+end
+
+
+close(path)

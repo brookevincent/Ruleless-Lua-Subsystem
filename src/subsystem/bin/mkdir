@@ -1,0 +1,13 @@
+--[[
+Copyright (C) 2026 Brooke Vincent
+mkdir
+
+makes a directory in the cwd
+]]
+args = getargs()
+
+assert(#args > 0, "no arguments for mkdir")
+
+for i = 1, #args, 1 do
+	mkdir(args[i])
+end

@@ -1,0 +1,45 @@
+--[[
+Copyright (C) 2026 Brooke Vincent
+remove
+
+deletes a file or directory
+]]
+
+args = getargs()
+
+assert(#args >= 1, "must have at least one argument")
+
+recursive = false
+current_idx = 1
+
+if args[1] == "--recursive" then
+	recursive = true
+	assert(#args >= 2, "must have a file to delete")
+	current_idx = 2
+end
+
+function delete_contents(dir)
+	chdir(dir)
+
+	local c = contents()
+
+	for i = 1, #c, 1 do
+		if exists(c[i], true) then
+			delete_contents(c[i])
+		end
+
+		remove(c[i])
+	end
+
+	chdir("..")
+end
+
+for i = current_idx, #args, 1 do
+	local cur = args[i]
+
+	if exists(cur, true) and recursive then
+		delete_contents(cur)
+	end
+
+	assert(remove(cur), "file <" .. cur .. "> does not exist -- halting")
+end

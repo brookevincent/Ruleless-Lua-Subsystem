@@ -1,0 +1,38 @@
+--[[
+Copyright (C) 2026 Brooke Vincent
+dump
+
+prints all text in file
+]]
+
+args = getargs()
+
+assert(#args == 1, "requires only 1 argument")
+
+path = args[1]
+
+buf = ""
+
+assert(exists(path), "file doesn't exist")
+assert(not exists(path, true), "attempted to read a directory")
+
+open(path, "r")
+
+c = read(path, 1)
+
+while c ~= -1 do
+	if c == "\n" then
+		print(buf)
+		buf = ""
+	else
+		buf = buf .. c
+	end
+
+	c = read(path, 1)
+end
+
+if buf ~= "" then
+	print(string.sub(buf, 1, #buf - 1))
+end
+
+close(path)

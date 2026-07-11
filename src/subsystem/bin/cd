@@ -1,0 +1,19 @@
+--[[
+Copyright (C) 2026 Brooke Vincent
+cd
+
+if there are no arguments, print cwd
+else change cwd to argument
+]]
+
+args = getargs()
+
+assert(#args <= 1, "expecting 0 or 1 arguments for cd")
+
+
+if #args == 0 then
+	print(cwd())
+else
+	assert(exists(args[1], true), "directory does not exist")
+	chdir(args[1])
+end

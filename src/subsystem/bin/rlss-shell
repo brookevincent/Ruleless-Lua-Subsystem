@@ -1,0 +1,107 @@
+--[[
+Copyright (C) 2026 Brooke Vincent
+rlss-shell
+
+simple shell for interacting with rlss
+]]
+
+
+BIN_PATH = "bin"
+
+-- gets command line arguments
+function get_command_line_args()
+	local terminal_input = input()
+	local out = {}
+	local buf = ""
+	local string_mode = false
+	local prev = ""
+
+	for i = 0, #terminal_input, 1 do
+		
+		local c = string.sub(terminal_input, i, i)
+
+		if ((c == "\t" or c == " ") and 
+				buf ~= "" and 
+				not string_mode) or
+				c == "\n" then
+			table.insert(out, buf)
+			buf = ""
+		elseif c == "\"" and prev ~= "\\" then
+			string_mode = not string_mode
+		elseif c == "n" and prev == "\\" then
+			buf = string.sub(buf, 1, #buf - 1)
+			buf = buf .. "\n"
+		else
+			buf = buf .. c
+		end
+
+		prev = c
+
+	end
+
+	return out
+end
+
+-- executes a file
+function execute_file(file_path, args)
+	if file_path == BIN_PATH .. "/startup" or 
+			file_path == BIN_PATH .. "/rlss-shell" then
+		print("Cannot execute this file.")
+		return
+	end
+
+	if exists(file_path) then
+		local potential_error = exec(file_path, args)
+	else
+		print("File does not exist.")
+	end
+end
+
+--parses a series of command line arguments
+function parse(args)
+	local application = args[1]
+	-- get rel path to applications
+		-- rel to cwd
+	if string.sub(application, 1, 1) == "." then
+		-- in cwd
+		if string.sub(application, 2, 2) == "/" then 
+			application = string.sub(application, 3, #application)
+		end
+	-- in bin
+	else
+		-- current directory
+		local cd = cwd()
+		-- path to get to root
+		local back_path = ""
+		-- get back path
+		if cd ~= "~" then
+			back_path = "../"
+			for i = 1, #cd, 1 do
+				if string.sub(cd, i, i) == "/" then
+					back_path = back_path .. "../"
+				end
+			end
+		end
+
+		application = back_path .. BIN_PATH .."/" .. application
+
+	end
+	-- execute file
+	if #args > 1 then
+		local args_to_use = {}
+		for i = 2, #args, 1 do
+			table.insert(args_to_use, args[i])
+		end
+		execute_file(application, args_to_use)
+	else
+		execute_file(application, {})
+	end
+end
+
+while shutdown_signal == false do
+	print("[" .. cwd() .. "]")
+	local args = get_command_line_args()
+	if #args >= 1 then
+		parse(args)
+	end
+end

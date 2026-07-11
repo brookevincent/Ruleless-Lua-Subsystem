@@ -1,0 +1,29 @@
+--[[
+Copyright (C) 2026 Brooke Vincent
+startup
+
+entry point for all rlss programs
+]]
+
+print("Booting system...\n")
+
+print(
+	"Welcome to the Ruleless Lua Subsystem (RLSS)!\n" ..
+	"This system is designed to simulate a simple operating\n" ..
+	"system and allow the user to do whatever they wish,\n" ..
+	"consequences be damned. There are no permission levels, so\n" ..
+	"you may edit the core system files as you please or create\n" ..
+	"the most destructive viuses without fear of harming your\n" ..
+	"computer. The system is now yours to play with.\n\n" ..
+	"Copyright (C) 2026 Brooke Vincent\n"
+	)
+
+SHELL_PATH = "bin/rlss-shell"
+
+if exists(SHELL_PATH) then
+	exec(SHELL_PATH, {})
+else
+	print("No shell found.")
+end
+
+print("Shutting down...\n")

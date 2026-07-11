@@ -1,0 +1,16 @@
+--[[
+Copyright (C) 2026 Brooke Vincent
+new
+
+create a new file
+]]
+
+args = getargs()
+error_flag = false
+
+if #args == 1 then
+	local new_file = args[1]
+	assert(not exists(new_file), "file already exists")
+	open(new_file, "w")
+	close(new_file)
+end

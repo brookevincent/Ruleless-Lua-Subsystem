@@ -1,0 +1,8 @@
+--[[
+Copyright (C) 2026 Brooke Vincent
+quit
+
+program for ending the rlss program
+]]
+
+shutdown()
